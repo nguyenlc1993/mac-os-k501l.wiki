@@ -1,4 +1,4 @@
-# I. HARDWARE SPECIFICATION AND CURRENT WORKING STATUS
+# Hardware specification and current working status
 ## 1. General information
 - Model: ASUS K501LX - DM083D- Platform: Broadwell- Design: Portable
 	+ Weight: 2.0 kg
