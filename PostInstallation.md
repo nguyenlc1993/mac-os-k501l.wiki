@@ -7,12 +7,8 @@
 - Copy the EFI folder on your Desktop to that partition.**Step 2: Install the kexts**
 
 - Open the _Kexts_ folder in your installation pack.
-- Install all the kexts provided with Kext Utility, except CustomPeripheral.kext.
-	+ CustomPeripheral.kext should be installed later, as it requires Info.plist modification.**Note:** If Kext Utility could not rebuild kext cache, you may have to do it manually.
-
-- Exit Kext Utility.
-- Open Terminal and run the following command:
-		sudo kextcache -u / -v 6	+ It may take up to 5 minutes to rebuild the cache, so please be patient.**Step 3: Add a Clover boot entry**
+- Install all the kexts provided to _/Library/Extensions_ (not _/System/Library/Extensions_) with KCPM Utility Pro, except CustomPeripheral.kext.
+	+ CustomPeripheral.kext should be installed later, as it requires Info.plist modification.**Step 3: Add a Clover boot entry**
 
 - Restart your computer, then enter BIOS settings.
 - Browse into Boot tab, then select _Add New Boot Option_ to create a new UEFI boot entry.

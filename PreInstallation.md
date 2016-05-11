@@ -1,5 +1,11 @@
 #Pre-installation##1. Requirements
-- A working Mac or Hackintosh.- Install OS X El Capitan.app downloaded from App Store.- Installation pack for ASUS K501LX (download [here][el-capitan-k501lx-releases]). - An USB flash drive with capacity of 8GB or higher.
+- A working Mac or Hackintosh.- Install OS X El Capitan.app downloaded from App Store.- Installation pack for ASUS K501LX (download [here][el-capitan-k501lx-releases]).
+- Tools to support the installation process (download [here][hackintosh-support-tools-k501lx]):
+	+ EFI Mounter v3
+	+ IORegistryExplorer v2.1
+	+ KCPM Utility Pro v5.1
+	+ MaciASL v1.3
+	+ Property List Editor v3.1- An USB flash drive with capacity of 8GB or higher.
 	+ Recommendation: an USB 3.0 flash drive with capacity of 16 GB.- BIOS updated to the latest version.
 	+ You can visit the product’s website to download BIOS updates.
 	+ At the time of writing, the latest BIOS version for K501LX model is 206.##2. How to make the installation USB**Step 1:** Unzip the installation pack on your Desktop.**Step 2:** Erase your USB with Disk Utility.
@@ -48,4 +54,5 @@
 - Follow Appendix C to generate your own system serial + board serial, then apply it into SMBIOS section in your _config.plist_.- Finally, save your _config.plist_.
 
 and now your installation USB is ready for use.
-[el-capitan-k501lx-releases]: https://github.com/nguyenlc1993/el-capitan-k501lx/releases
+[el-capitan-k501lx-releases]: http://bit.ly/el-capitan-k501lx-releases
+[hackintosh-support-tools-k501lx]: http://bit.ly/hackintosh-support-tools-k501lx

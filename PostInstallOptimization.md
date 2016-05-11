@@ -12,10 +12,10 @@
 - For the later questions you may choose No.**Step 3:**
 
 - Open Finder, click menu Go -> Go to Folder…, enter _~/Library/ssdtPRGen_, then click Go.
-- You will see your generated SSDT.aml in the opened _ssdtPRGen_ folder.**Step 4:**
+- You will see your generated _SSDT.aml_ in the opened _ssdtPRGen_ folder.**Step 4:**
 
 - Open EFI Mounter, then mount the EFI partition.
-- Copy the SSDT.aml file to /EFI/CLOVER/ACPI/patched folder for use.To check whether P-States are fully recognized:
+- Copy the _SSDT.aml_ file to _/EFI/CLOVER/ACPI/patched_ folder for use.To check whether P-States are fully recognized:
 
 - You can use AppleIntelInfo.kext (you may have to install XCode to build the kext).
 - Or you can open IORegistryExplorer, browse into _CPU0@0/AppleACPICPU/X86PlatformPlugin_ and check the _CPUPStates_ entry in the right list.##2. Configure the resolution and display colorOn Windows 10, I usually scale the display to 150% at native resolution (1920x1080) so that I can better see the texts and objects. However, Mac OS X doesn’t support the same scaling method on Windows but only allow you to lower the resolution, which will cause everything blurred out.
@@ -64,7 +64,7 @@ Finally click the SwitchResX icon in menu bar, select Color Profile menu, apply 
 	+ Fake Built-in FaceTime HD Camera Device
 	+ Fake Built-in FaceTime HD Camera Interface A
 	+ Fake Built-in FaceTime HD Camera Interface B
-	After editing, save the _Info.plist_ file and install _CustomPeripheral.kext_ with Kext Utility.##4. Configure Touchpad and KeyboardTo do this, you have to open the _Info.plist_ file inside _ApplePS2SmartTouchpad.kext_ or _AsusNBFnKeys.kext_, browse into _IOKitPersonalities -> Smart-Pad / AsusNBFnKeys -> Preferences_ property, then change the configuration. For details about the meaning and possible values of each property, please read the following guides:- [Details about the Smart Touchpad driver Features](http://forum.osxlatitude.com/index.php?/topic/5966-details-about-the-smart-touchpad-driver-features/)- [Details about the Enhanced Keyboard for Smart Touchpad driver](http://forum.osxlatitude.com/index.php?/topic/5969-details-about-the-enhanced-keyboard-for-smart-touchpad-driver/)The original preferences of these kexts are kept originally, except for the following keys:
+	After editing, save the _Info.plist_ file and install _CustomPeripheral.kext_ to _/Library/Extensions_.##4. Configure Touchpad and KeyboardTo do this, you have to open the _Info.plist_ file inside _ApplePS2SmartTouchpad.kext_ or _AsusNBFnKeys.kext_, browse into _IOKitPersonalities -> Smart-Pad / AsusNBFnKeys -> Preferences_ property, then change the configuration. For details about the meaning and possible values of each property, please read the following guides:- [Details about the Smart Touchpad driver Features](http://forum.osxlatitude.com/index.php?/topic/5966-details-about-the-smart-touchpad-driver-features/)- [Details about the Enhanced Keyboard for Smart Touchpad driver](http://forum.osxlatitude.com/index.php?/topic/5969-details-about-the-enhanced-keyboard-for-smart-touchpad-driver/)The original preferences of these kexts are kept originally, except for the following keys:
 
 * **_ApplePS2SmartTouchpad - Preferences/Keyboard:_**
 | Property | Value | Effect |
