@@ -52,7 +52,7 @@
 - Browse into _/EFI/CLOVER/_ folder.
 - Open your _config.plist_ with a plist editor.
 	+ You can use _Property List Editor.app_ included in my installation package.
-- Follow Appendix C to generate your own system serial + board serial, then apply it into SMBIOS section in your _config.plist_.- Finally, save your _config.plist_.
+- Follow [[Appendix A-3 | HowToGenerateSerials]] to generate your own system serial + board serial, then apply it into SMBIOS section in your _config.plist_.- Finally, save your _config.plist_.
 
 and now your installation USB is ready for use.
 [el-capitan-k501lx-releases]: http://bit.ly/el-capitan-k501lx-releases
