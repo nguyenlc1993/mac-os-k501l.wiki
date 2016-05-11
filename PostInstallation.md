@@ -16,7 +16,7 @@
 
 - Restart your computer, then enter BIOS settings.
 - Browse into Boot tab, then select _Add New Boot Option_ to create a new UEFI boot entry.
-- Select _Add boot option_, then set the name of the new entry to anything you want (i.e: Clover Bootloader).
+- Select _Add boot option_, then set the name of the new entry to anything you want (e.g: Clover Bootloader).
 - Select _Path for boot option_, then set the path of the new entry to _[EFI partition on your hard drive]:\EFI\CLOVER\CLOVERX64.EFI_.
 - Select _Create_ to create your new Clover boot entry.
 - Set the _Boot Option #1_ to be the newly created entry.
@@ -25,4 +25,4 @@
 - If you setup the Clover boot entry correctly, Clover Bootloader on your hard drive will automatically start.
 - Select and boot into your OS X partition.
 
-If no error occurred then congratulation, you have just finished installing OS X El Capitan on your laptop. You can open config.plist to configure your boot preference (i.e: changing boot timeout, creating custom entries, etc.).
+If no error occurred then congratulation, you have just finished installing OS X El Capitan on your laptop. You can open config.plist to configure your boot preference (e.g: changing boot timeout, creating custom entries, etc.).
