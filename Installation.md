@@ -1,4 +1,6 @@
-#INSTALLATION**Step 1: Change DVMT Memory Size**
+#Installation
+
+**Step 1: Change DVMT Memory Size**
 
 - Restart your computer, then enter BIOS settings.
 - Browse into Advanced -> Graphics Configuration section.

@@ -1,4 +1,5 @@
-#Pre-installation##1. Requirements
+#Pre-installation
+##1. Requirements
 - A working Mac or Hackintosh.- Install OS X El Capitan.app downloaded from App Store.- Installation pack for ASUS K501LX (download [here][el-capitan-k501lx-releases]).
 - Tools to support the installation process (download [here][hackintosh-support-tools-k501lx]):
 	+ EFI Mounter v3
