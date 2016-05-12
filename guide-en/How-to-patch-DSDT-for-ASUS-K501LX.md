@@ -1,5 +1,3 @@
-#How to patch DSDT for ASUS K501LX
-
 Although the DSDT.aml included is already patched, you may want to manually patch DSDT by yourself if:- Your laptop model is K501LB, which seems to use a very similar motherboard like the one used in K501LX.- You want to learn about the DSDT/SSDT patching procedure for K501LX model.- You want to apply some patches that are not included in the installation pack to your DSDT.- When ASUS releases a new BIOS version, and you want to update your DSDT to that version by yourself instead of waiting for my updates.- The FixRegion option in Clover seemed not work well, which made your Hackintosh suffer some stability problem.To patch DSDT, we will use MaciASL. In the Preferences of MaciASL, remember to set the Compiler Option to ACPI 5.0 (without that, decompiled DSDT would be buggy).##1. Extract DSDT, SSDT and decompile into .dsl files
 **Step 1:**
 

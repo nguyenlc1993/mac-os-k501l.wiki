@@ -1,4 +1,4 @@
-#Post-installation**Step 1: Prepare the EFI partition on your hard drive**
+**Step 1: Prepare the EFI partition on your hard drive**
  
 - Open EFI Mounter, then mount the EFI partition on your installation USB
 - Copy the EFI folder inside the partition to your Desktop.

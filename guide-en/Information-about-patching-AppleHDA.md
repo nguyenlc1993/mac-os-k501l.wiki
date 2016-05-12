@@ -1,5 +1,3 @@
-#Information about patching AppleHDA
-
 **Codec:** Realtek ALC233
 
 **Codec ID:** 0x10EC0233**Layout ID:** 3**PathMap:**Device | Pin Complex Node | Audio Mixer Node |Input/Output Node

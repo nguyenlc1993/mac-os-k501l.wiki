@@ -1,5 +1,3 @@
-#Post-install optimization
-
 ##1. Generate SSDT.aml for your CPUAll the SSDT.aml files in the installation pack are generated on my laptop with Pike R. Alpha’s ssdtPRGen.sh script (the latest version at the time of writing was 18.2). Although I ran the script with -p parameter to specify the target processor, running the script again on your computer is recommended. The steps are as follow:**Step 1:**
 
 - Connect to the Internet.
