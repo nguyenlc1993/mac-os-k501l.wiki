@@ -1,4 +1,8 @@
-<div align="center"><img src="wiki/images/Logo.png" align="middle" height="50%" width="50%"></img></div>
+<div align="center">
+	<a href="wiki/images/Logo.png">
+		<img src="wiki/images/Logo.png" alt="Click to display full-size image" height="50%" width="50%"/>
+	</a>
+</div>
 
 ##Contents
 [[Acknowledgement]]  

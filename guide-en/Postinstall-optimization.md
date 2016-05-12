@@ -8,7 +8,12 @@
 - The script will automatically detect your CPU and generate the SSDT.aml.
 - If it showed any warning, you may choose Yes.
 - When it ask _Do you want to copy /Users/nguyen/Library/ssdtPRGen/ssdt.aml to /Extra/ssdt.aml (y/n)?_, answer No.
-- For the later questions you may choose No.**Step 3:**
+- For the later questions you may choose No.<div align="center">
+	<a href="wiki/images/ssdtPRGen.png">
+		<img src="wiki/images/ssdtPRGen.png" alt="Click to display full-size image" height="50%" width="50%"/>
+	</a>
+</div>
+**Step 3:**
 
 - Open Finder, click menu Go -> Go to Folder…, enter _~/Library/ssdtPRGen_, then click Go.
 - You will see your generated _SSDT.aml_ in the opened _ssdtPRGen_ folder.**Step 4:**
@@ -27,13 +32,23 @@ Luckily, Mac OS X does support a mode called HiDPI (that combine several pixels 
 **Step 2:**
 
 - Install SwitchResX.
-- Click on the app’s icon on the menu bar and select the 1280x720 HiDPI entry. That will scale up everything to 150%, but details are still sharp like at native resolution.In addition, ASUS has a utility called Splendid that makes the display color more dynamic or eye-friendly. The utility’s mechanism is to activate the proper color profile for your display, and it can be brought to Mac OS X. The steps are as follow:**Step 1:**
+- Click on the app’s icon on the menu bar and select the 1280x720 HiDPI entry. That will scale up everything to 150%, but details are still sharp like at native resolution.<div align="center">
+	<a href="wiki/images/ChangeResolution.png">
+		<img src="wiki/images/ChangeResolution.png" alt="Click to display full-size image" height="50%" width="50%"/>
+	</a>
+</div>
+In addition, ASUS has a utility called Splendid that makes the display color more dynamic or eye-friendly. The utility’s mechanism is to activate the proper color profile for your display, and it can be brought to Mac OS X. The steps are as follow:**Step 1:**
 
 - Open SwitchResX Preferences.
 - Go to the Unknown Monitor section at the bottom of the left sidebar.
 - Get your monitor’s Vendor ID and Product ID.
 	+ For example, the monitor on my laptop is produced by AU Optronics with Vendor ID 0x06AF and Product ID 0x38ED.
-- Byte-flip the Vendor ID and combine with the Product ID. (e.g: mine is 0xAF0638ED).**Step 2:**
+- Byte-flip the Vendor ID and combine with the Product ID. (e.g: mine is 0xAF0638ED).<div align="center">
+	<a href="wiki/images/ReadMonitorInformation.png">
+		<img src="wiki/images/ReadMonitorInformation.png" alt="Click to display full-size image" height="50%" width="50%"/>
+	</a>
+</div>
+**Step 2:**
 
 - Install Splendid Utility on Windows.
 - Browse into _C:\Program Files (x86)\ASUS\Splendid\icm_ folder, you will see a lot of .icm files in there.
@@ -43,13 +58,26 @@ Luckily, Mac OS X does support a mode called HiDPI (that combine several pixels 
 - Start Mac OS X.
 - Copy the saved .icm file to _/Library/ColorSync/Profiles/Displays_ folder to install the color profile.
 
-Finally click the SwitchResX icon in menu bar, select Color Profile menu, apply the installed color profile and enjoy.##3. Fake Card Reader and Webcam to Apple’s built-in devicesTo fake your SD Card Reader into Apple’s Built-In Card Reader, and Webcam into FaceTime HD Camera, we will use _CustomPeripheral.kext_. The steps are as follow:**Note:** This kext doesn’t help you to make card reader and webcam working, its purpose is faking information only. You should rather check if there was any issue with your USB controller.**Step 1:** Get the Product ID and Vendor ID of your Card Reader and Webcam.
+Finally click the SwitchResX icon in menu bar, select Color Profile menu, apply the installed color profile and enjoy.<div align="center">
+	<a href="wiki/images/ChangeColorProfile.png">
+		<img src="wiki/images/ChangeColorProfile.png" alt="Click to display full-size image" height="50%" width="50%"/>
+	</a>
+</div>
+##3. Fake Card Reader and Webcam to Apple’s built-in devicesTo fake your SD Card Reader into Apple’s Built-In Card Reader, and Webcam into FaceTime HD Camera, we will use _CustomPeripheral.kext_. The steps are as follow:**Note:** This kext doesn’t help you to make card reader and webcam working, its purpose is faking information only. You should rather check if there was any issue with your USB controller.**Step 1:** Get the Product ID and Vendor ID of your Card Reader and Webcam.
 
 - Open System Information.
 - Go to Hardware -> USB section, you will see all the devices connected to USB interface.
 - Select the _USB2.0-CRW_ entry (which is your Card Reader), get the Product ID and Vendor ID of each device, then convert them to decimal number.
 	+ For example, my card reader has Product ID of 297 (0x0129) and Vendor ID of 3034 (0x0BDA).
-- Do the same things for _USB2.0 VGA UVC Webcam entry_ (which is your Webcam).	+ For example, mine has Product ID of 46211 (0xB483) and Vendor ID of 1266 (0x04F2)**Step 2:**
+- Do the same things for _USB2.0 VGA UVC Webcam entry_ (which is your Webcam).	+ For example, mine has Product ID of 46211 (0xB483) and Vendor ID of 1266 (0x04F2)<div align="center">
+	<a href="wiki/images/CardReaderIDBeforeFake.png">
+		<img src="wiki/images/CardReaderIDBeforeFake.png" alt="Click to display full-size image" height="50%" width="50%"/>
+	</a>
+	<a href="wiki/images/WebcamIDBeforeFake.png">
+		<img src="wiki/images/WebcamIDBeforeFake.png" alt="Click to display full-size image" height="50%" width="50%"/>
+	</a>
+</div>
+**Step 2:**
 
 - Right-click the _CustomPeripheral.kext_, select _Show Package Contents_.
 - Open _Info.plist_ file in the _Contents_ folder.**Step 3:**
@@ -63,7 +91,18 @@ Finally click the SwitchResX icon in menu bar, select Color Profile menu, apply 
 	+ Fake Built-in FaceTime HD Camera Device
 	+ Fake Built-in FaceTime HD Camera Interface A
 	+ Fake Built-in FaceTime HD Camera Interface B
-	After editing, save the _Info.plist_ file and install _CustomPeripheral.kext_ to _/Library/Extensions_.##4. Configure Touchpad and KeyboardTo do this, you have to open the _Info.plist_ file inside _ApplePS2SmartTouchpad.kext_ or _AsusNBFnKeys.kext_, browse into _IOKitPersonalities -> Smart-Pad / AsusNBFnKeys -> Preferences_ property, then change the configuration. For details about the meaning and possible values of each property, please read the following guides:- [Details about the Smart Touchpad driver Features](http://forum.osxlatitude.com/index.php?/topic/5966-details-about-the-smart-touchpad-driver-features/)- [Details about the Enhanced Keyboard for Smart Touchpad driver](http://forum.osxlatitude.com/index.php?/topic/5969-details-about-the-enhanced-keyboard-for-smart-touchpad-driver/)The original preferences of these kexts are kept originally, except for the following keys:
+	After editing, save the _Info.plist_ file and install _CustomPeripheral.kext_ to _/Library/Extensions_.<div align="center">
+	<a href="wiki/images/CardReaderIDAfterFake.png">
+		<img src="wiki/images/CardReaderIDAfterFake.png" alt="Click to display full-size image" height="50%" width="50%"/>
+	</a>
+	<a href="wiki/images/WebcamIDAfterFake.png">
+		<img src="wiki/images/WebcamIDAfterFake.png" alt="Click to display full-size image" height="50%" width="50%"/>
+	</a>
+	<a href="wiki/images/WebcamRecognizedFaceTimeHD.png">
+		<img src="wiki/images/WebcamRecognizedFaceTimeHD.png" alt="Click to display full-size image" height="50%" width="50%"/>
+	</a>
+</div>
+##4. Configure Touchpad and KeyboardTo do this, you have to open the _Info.plist_ file inside _ApplePS2SmartTouchpad.kext_ or _AsusNBFnKeys.kext_, browse into _IOKitPersonalities -> Smart-Pad / AsusNBFnKeys -> Preferences_ property, then change the configuration. For details about the meaning and possible values of each property, please read the following guides:- [Details about the Smart Touchpad driver Features](http://forum.osxlatitude.com/index.php?/topic/5966-details-about-the-smart-touchpad-driver-features/)- [Details about the Enhanced Keyboard for Smart Touchpad driver](http://forum.osxlatitude.com/index.php?/topic/5969-details-about-the-enhanced-keyboard-for-smart-touchpad-driver/)The original preferences of these kexts are kept originally, except for the following keys:
 
 * **_ApplePS2SmartTouchpad - Preferences/Keyboard:_**
 | Property | Value | Effect |
