@@ -1,17 +1,16 @@
-#Home
 <div align="center"><img src="wiki/Logo.png" align="middle" height="50%" width="50%"></img></div>
 
-##Table of contents
+##Contents
 [[Acknowledgement]]  
-I. [[Hardware specification and current working status]]  
-II. [[Preinstallation]]  
-III. [[Installation]]  
-IV. [[Postinstallation]  
-V. [[Conclusion]]  
-A-1. [[Postinstall optimization]  
-A-2. [[How to patch DSDT For ASUS K501LX]]  
-A-3. [[How to generate proper serials for use in SMBIOS]]  
-A-4. [[Information about patching AppleHDA]]  
+[[I.	| Hardware specification and current working status]]  
+[[II.	| Preinstallation]]  
+[[III.	| Installation]]  
+[[IV.	| Postinstallation]]  
+[[V.	| Conclusion]]  
+[[A-1.	| Postinstall optimization]]  
+[[A-2.	| How to patch DSDT For ASUS K501LX]]  
+[[A-3.	| How to generate proper serials for use in SMBIOS]]  
+[[A-4.	| Information about patching AppleHDA]]  
 [[References]]  
 [[Manual update sources]]
 
