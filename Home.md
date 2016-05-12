@@ -1,5 +1,5 @@
 #Home
-<div align="center"><img src="Logo.png" align="middle" height="50%" width="50%"></img></div>
+<div align="center"><img src="wiki/Logo.png" align="middle" height="50%" width="50%"></img></div>
 
 ##Table of contents
 [Acknowledgement](Acknowledgement)  
