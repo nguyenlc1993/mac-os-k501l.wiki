@@ -9,25 +9,25 @@
 	- Patch AppleIntelBDWFramebuffer.kext on-the-fly trong config.plist để:
 		+ Sửa cổng kết nối về HDMI.
 		+ Khắc phục vấn đề màn hình đen khi sleep.
-		+ Khắc phục vấn đề màn hình đen khi rút cáp HDMI.#### Đồ họa rời* Model: nVidia GeForce GTX 950M.* Trạng thái: do công nghệ đồ họa kép nVidia Optimus không được OS X hỗ trợ nên mình chọn tắt card rời để tiết kiệm pin.* Phương thức: Patch DSDT để tắt card rời.#### Màn hình* Model: LCD 15.6", độ phân giải 1920x1080, kết nối eDP.* Trạng thái:
+		+ Khắc phục vấn đề màn hình đen khi rút cáp HDMI.#### Đồ họa rời* Model: nVidia GeForce GTX 950M.* Tình trạng: do công nghệ đồ họa kép nVidia Optimus không được OS X hỗ trợ nên mình chọn tắt card rời để tiết kiệm pin.* Phương thức: Patch DSDT để tắt card rời.#### Màn hình* Model: LCD 15.6", độ phân giải 1920x1080, kết nối eDP.* Tình trạng:
 	- Nhận full độ phân giải, chỉnh được độ sáng.
 	- Hỗ trợ HiDPI và Splendid Color Profile.* Phương thức:	- Cài IntelBacklight.kext + patch DSDT để nhận chỉnh độ sáng.	- Dùng SwitchResX nếu muốn chuyển sang 1280x720 HiDPI.	- Xuất color profile tương ứng với màn hình từ Splendid Utility.#### Ổ cứng* Model:
-	- Seagate HDD 500GB 5400rpm.	- Samsung SSD 850 EVO M2 256GB.* Trạng thái: Nhận cả 2 ổ cứng, hỗ trợ TRIM cho SSD.* Phương thức: Patch IOAHCIBlockStorage on-the-fly trong config.plist để bật TRIM.#### LAN* Model: Realtek RTL8111 Gigabit Ethernet.* Trạng thái: Nhận, kết nối mạng ngon lành.* Phương thức: Cài RealtekRTL8111.kext#### Wi-Fi* Model:
+	- Seagate HDD 500GB 5400rpm.	- Samsung SSD 850 EVO M2 256GB.* Tình trạng: Nhận cả 2 ổ cứng, hỗ trợ TRIM cho SSD.* Phương thức: Patch IOAHCIBlockStorage on-the-fly trong config.plist để bật TRIM.#### LAN* Model: Realtek RTL8111 Gigabit Ethernet.* Tình trạng: Nhận, kết nối mạng ngon lành.* Phương thức: Cài RealtekRTL8111.kext#### Wi-Fi* Model:
 	- Qualcomm Atheros AR9485 (đi kèm máy).
-	- Dell Wireless DW1702 - chip Atheros AR9285 (thay thế).* Trạng thái: Card gốc không nhận. Card thay thế thì nhận.* Phương thức (dành cho card Dell DW1702):	- Cài AtherosARPT.kext để nhận Wi-Fi.	- Mod ROM để fix warning ATHR: Unknown Locale 60.#### Bluetooth* Model: Dell Wireless DW1702 - chip bluetooth Atheros AR3011 (thay thế).* Trạng thái: Nhận, truyền dữ liệu ngon lành.* Phương thức:	- Nhận native bởi OS X.	- Cài BTFirmwareUploader.kext để nạp firmware khi khởi động.#### Webcam* Model: USB2.0 VGA UVC Webcam.* Trạng thái: Nhận, quay video ngon lành.* Phương thức:	- Nhận native bởi OS X.	- Cài CustomPeripheral.kext để fake thành FaceTime HD Camera.
-#### Card Reader* Model: Realtek USB2.0 SD Card Reader.* Trạng thái: Không hoạt động (nhận nhưng không được cấp nguồn). * Phương thức: Có thể là route các cổng USB2.0 sang EHCI controller (chưa test).#### Audio* Model:
+	- Dell Wireless DW1702 - chip Atheros AR9285 (thay thế).* Tình trạng: Card gốc không nhận. Card thay thế thì nhận.* Phương thức (dành cho card Dell DW1702):	- Cài AtherosARPT.kext để nhận Wi-Fi.	- Mod ROM để fix warning ATHR: Unknown Locale 60.#### Bluetooth* Model: Dell Wireless DW1702 - chip bluetooth Atheros AR3011 (thay thế).* Tình trạng: Nhận, truyền dữ liệu ngon lành.* Phương thức:	- Nhận native bởi OS X.	- Cài BTFirmwareUploader.kext để nạp firmware khi khởi động.#### Webcam* Model: USB2.0 VGA UVC Webcam.* Tình trạng: Nhận, quay video ngon lành.* Phương thức:	- Nhận native bởi OS X.	- Cài CustomPeripheral.kext để fake thành FaceTime HD Camera.
+#### Card Reader* Model: Realtek USB2.0 SD Card Reader.* Tình trạng: Không hoạt động (nhận nhưng không được cấp nguồn). * Phương thức: Có thể là route các cổng USB2.0 sang EHCI controller (chưa test).#### Audio* Model:
 	- Realtek ALC233.
 	- Intel HDMI Audio.
-* Trạng thái:	- Nhận speaker, headphone và internal mic.
+* Tình trạng:	- Nhận speaker, headphone và internal mic.
 	- External mic (qua combo jack) không nhận.	- Nhận HDMI Audio.* Phương thức:	- Realtek ALC233:
 		+ Cài AppleHDARealtekALC233.kext.
 		+ Nạp layout-id = 3 trong config.plist hoặc DSDT.
 		+ Patch AppleHDA.kext on-the-fly trong config.plist.	- Intel HDMI audio:
 		+ Nạp layout-id = 3, hda-gfx = onboard-1 trong device HDAU và IGPU.
-		+ Patch AppleIntelBDWFramebuffer on-the-fly trong config.plist.	- Cài CodecCommander.kext để enable lại âm thanh sau khi sleep.#### USB* Model: Intel 9 Series USB (2 cổng USB 3.0 Port + 2 cổng USB 2.0).* Trạng thái:
+		+ Patch AppleIntelBDWFramebuffer on-the-fly trong config.plist.	- Cài CodecCommander.kext để enable lại âm thanh sau khi sleep.#### USB* Model: Intel 9 Series USB (2 cổng USB 3.0 Port + 2 cổng USB 2.0).* Tình trạng:
 	- Nhận đủ 4 cổng, full speed USB 3.0.
 	- Không bị lỗi instant wake (vừa vào chế độ sleep thì máy bật trở lại).
-* Phương thức:	- Thêm DSDT patch vào config.plist để rename EHCx thành EH0x.	- Nạp thuộc tính USB vào config.plist.	- Patch DSDT để fix lỗi instant wake.#### Pin* Model: Pin Li-Ion 3 Cell 48Wh (dùng khoảng 4 - 6 tiếng).* Trạng thái: Nhận thông số, trạng thái pin đầy đủ.* Phương thức: Cài ACPIBatteryManager.kext + patch DSDT.#### Touchpad* Model: ELAN Touchpad với ASUS Smart Gesture.* Trạng thái: Nhận, hỗ trợ các cử chỉ đa điểm (tối đa 5 ngón).* Phương thức: Cài ApplePS2SmartTouchpad.kext.#### Bàn phím* Model: Bàn phím full-size, các phím chức năng chuẩn ASUS, có backlit.* Trạng thái:
+* Phương thức:	- Thêm DSDT patch vào config.plist để rename EHCx thành EH0x.	- Nạp thuộc tính USB vào config.plist.	- Patch DSDT để fix lỗi instant wake.#### Pin* Model: Pin Li-Ion 3 Cell 48Wh (dùng khoảng 4 - 6 tiếng).* Tình trạng: Nhận thông số, trạng thái pin đầy đủ.* Phương thức: Cài ACPIBatteryManager.kext + patch DSDT.#### Touchpad* Model: ELAN Touchpad với ASUS Smart Gesture.* Tình trạng: Nhận, hỗ trợ các cử chỉ đa điểm (tối đa 5 ngón).* Phương thức: Cài ApplePS2SmartTouchpad.kext.#### Bàn phím* Model: Bàn phím full-size, các phím chức năng chuẩn ASUS, có backlit.* Tình trạng:
 	- Nhận full các phím thường cũng như phím chức năng.
-	- Nhận backlit 16 mức sáng (so với 4 mức thông thường trên Windows).* Phương thức: Cài ApplePS2SmartTouchpad.kext + AsusNBFnKeys.kext + patch DSDT.#### Sleep/Wake* Trạng thái: Sleep/Wake OK (delay khoảng 10-15 giây trước khi vào chế độ sleep).
-#### iMessage/Facetime* Trạng thái: Đang test.* Phương thức: Dùng script SerialGen.py để tạo bộ serial cho SMBIOS.
+	- Nhận backlit 16 mức sáng (so với 4 mức thông thường trên Windows).* Phương thức: Cài ApplePS2SmartTouchpad.kext + AsusNBFnKeys.kext + patch DSDT.#### Sleep/Wake* Tình trạng: Sleep/Wake OK (delay khoảng 10-15 giây trước khi vào chế độ sleep).
+#### iMessage/Facetime* Tình trạng: Đang test.* Phương thức: Dùng script SerialGen.py để tạo bộ serial cho SMBIOS.

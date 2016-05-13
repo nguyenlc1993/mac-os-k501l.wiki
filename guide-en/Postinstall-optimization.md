@@ -1,11 +1,8 @@
-##1. Generate SSDT.aml for your CPUAll the SSDT.aml files in the installation pack are generated on my laptop with Pike R. Alpha’s ssdtPRGen.sh script (the latest version at the time of writing was 18.2). Although I ran the script with -p parameter to specify the target processor, running the script again on your computer is recommended. The steps are as follow:**Step 1:**
-
-- Connect to the Internet.
-- Open Terminal and execute the following commands:		curl -o ~/ssdtPRGen.sh https://raw.githubusercontent.com/Piker-Alpha/ssdtPRGen.sh/Beta/ssdtPRGen.sh
+##1. Generate SSDT.aml for your CPUAll the SSDT.aml files in the installation pack are generated on my laptop with Pike R. Alpha’s ssdtPRGen.sh script (the latest version at the time of writing was 18.2). Although I ran the script with -p parameter to specify the target processor, running the script again on your computer is recommended. The steps are as follow:**Step 1:** Connect to the Internet. Open Terminal and execute the following commands:		curl -o ~/ssdtPRGen.sh https://raw.githubusercontent.com/Piker-Alpha/ssdtPRGen.sh/Beta/ssdtPRGen.sh
 		chmod +x ~/ssdtPRGen.sh
-		~/ssdtPRGen.sh**Step 2:**
+		~/ssdtPRGen.sh
+The script will automatically detect your CPU and generate the SSDT.aml.
 
-- The script will automatically detect your CPU and generate the SSDT.aml.
 - If it showed any warning, you may choose Yes.
 - When it ask _Do you want to copy /Users/nguyen/Library/ssdtPRGen/ssdt.aml to /Extra/ssdt.aml (y/n)?_, answer No.
 - For the later questions you may choose No.<div align="center">
@@ -13,35 +10,22 @@
 		<img src="images/ssdtPRGen.png" alt="Click to display full-size image" height="50%" width="50%"/>
 	</a>
 </div>
-**Step 3:**
-
-- Open Finder, click menu Go -> Go to Folder…, enter _~/Library/ssdtPRGen_, then click Go.
-- You will see your generated _SSDT.aml_ in the opened _ssdtPRGen_ folder.**Step 4:**
-
-- Open EFI Mounter, then mount the EFI partition.
-- Copy the _SSDT.aml_ file to _/EFI/CLOVER/ACPI/patched_ folder for use.To check whether P-States are fully recognized, you can:
+**Step 2:** Open Finder, click menu _Go -> Go to Folder…_, enter _~/Library/ssdtPRGen_, then click Go. You will see your generated _SSDT.aml_ in the opened _ssdtPRGen_ folder.**Step 3:** Mount the EFI partition with EFI Mounter, then copy the _SSDT.aml_ file to _/EFI/CLOVER/ACPI/patched_ folder for use.To check whether P-States are fully recognized, you can:
 
 - Use [AppleIntelInfo.kext](http://github.com/Piker-Alpha/AppleIntelInfo) (you may have to install XCode to build the kext).
 - Or open IORegistryExplorer, browse into _CPU0@0/AppleACPICPU/X86PlatformPlugin_ and check the _CPUPStates_ entry in the right list.##2. Configure the resolution and display colorOn Windows 10, I usually scale the display to 150% at native resolution (1920x1080) so that I can better see the texts and objects. However, Mac OS X doesn’t support the same scaling method on Windows but only allow you to lower the resolution, which will cause everything blurred out.
 
 Luckily, Mac OS X does support a mode called HiDPI (that combine several pixels into one, which is the display method on MacBook Pro Retina). To turn on this mode, you should do the following steps:**Step 1:** Open Terminal, run the following command to enable HiDPI mode, then restart your computer:	sudo defaults write /Library/Preferences/com.apple.windowserver.plist DisplayResolutionEnabled -bool true
-**Step 2:**
-
-- Install SwitchResX.
-- Click on the app’s icon on the menu bar and select the 1280x720 HiDPI entry.
-
-That will scale up everything to 150%, but details are still sharp like at native resolution.<div align="center">
+**Step 2:** Install SwitchResX. Then click on the app’s icon on the menu bar and select the _1280x720 HiDPI_ entry. That will scale up everything to 150%, but details are still sharp like at native resolution.<div align="center">
 	<a href="images/ChangeResolution.png">
 		<img src="images/ChangeResolution.png" alt="Click to display full-size image" height="50%" width="50%"/>
 	</a>
 </div>
 In addition, ASUS has a utility called Splendid that makes the display color more dynamic or eye-friendly. The utility’s mechanism is to activate the proper color profile for your display, and it can be brought to Mac OS X. The steps are as follow:**Step 1:**
 
-- Open SwitchResX Preferences.
-- Go to the _Unknown Monitor_ section at the bottom of the left sidebar.
-- Get your monitor’s Vendor ID and Product ID.
-	+ For example, the monitor on my laptop is produced by AU Optronics with Vendor ID 0x06AF and Product ID 0x38ED.
-- Byte-flip the Vendor ID, then combine with the Product ID. (e.g: mine is 0xAF0638ED).<div align="center">
+- Open SwitchResX Preferences, then go to the _Unknown Monitor_ section at the bottom of the left sidebar.
+- Get your monitor’s Vendor ID and Product ID. Then byte-flip the Vendor ID and combine with the Product ID.
+	+ For example, the monitor on my laptop is produced by AU Optronics with Vendor ID 0x06AF and Product ID 0x38ED. Therefore the final result would be 0xAF0638ED.<div align="center">
 	<a href="images/ReadMonitorInformation.png">
 		<img src="images/ReadMonitorInformation.png" alt="Click to display full-size image" height="50%" width="50%"/>
 	</a>
@@ -51,12 +35,9 @@ That will scale up everything to 150%, but details are still sharp like at nativ
 - Install Splendid Utility on Windows.
 - Browse into _C:\Program Files (x86)\ASUS\Splendid\icm_ folder, you will see a lot of color profiles (.icm files) in there.
 - Select the .icm file that corresponds with your laptop model and monitor, then save it to a backup place.
-	+ For example, the appropriate color profile for my monitor should be _K501LX\_8086\_AF0638ED.icm_.**Step 3:**
+	+ For example, the appropriate color profile for my monitor should be _K501LX\_8086\_AF0638ED.icm_.**Step 3:** Boot into Mac OS X, then copy the saved .icm file to _/Library/ColorSync/Profiles/Displays_ folder to install the color profile.
 
-- Start Mac OS X.
-- Copy the saved .icm file to _/Library/ColorSync/Profiles/Displays_ folder to install the color profile.
-
-Finally click the SwitchResX icon in menu bar, select Color Profile menu, apply the installed color profile and enjoy.<div align="center">
+Finally click the SwitchResX icon in menu bar, select _Color Profile_ menu, apply the installed color profile and enjoy.<div align="center">
 	<a href="images/ChangeColorProfile.png">
 		<img src="images/ChangeColorProfile.png" alt="Click to display full-size image" height="50%" width="50%"/>
 	</a>
@@ -70,12 +51,8 @@ Finally click the SwitchResX icon in menu bar, select Color Profile menu, apply 
 - Do the same things for _USB2.0 VGA UVC Webcam_ entry (which is your Webcam).	+ For example, mine has Product ID of 46211 (0xB483) and Vendor ID of 1266 (0x04F2).<div align="center">
 	<a href="images/CardReaderIDBeforeFake.png"><img src="images/CardReaderIDBeforeFake.png" alt="Click to display full-size image" height="50%" width="50%"/></a><a href="images/WebcamIDBeforeFake.png"><img src="images/WebcamIDBeforeFake.png" alt="Click to display full-size image" height="50%" width="50%"/></a>
 </div>
-**Step 2:**
-
-- Right-click the _CustomPeripheral.kext_, select _Show Package Contents_.
-- Open _Info.plist_ file in the _Contents_ folder.**Step 3:**
-
-- Expand the _IOKitPersonalities_ property and you will see a bunch of sub-properties inside it.- Change the value of _idProduct_ and _idVendor_ keys inside the following sub-properties to the converted Product ID and Vendor ID of your Card Reader:
+**Step 2:** Right-click the _CustomPeripheral.kext_, select _Show Package Contents_. Then open _Info.plist_ file in the _Contents_ folder.**Step 3:** Expand the _IOKitPersonalities_ property, and you will see a bunch of sub-properties inside it.
+- Change the value of _idProduct_ and _idVendor_ keys inside the following sub-properties to the converted Product ID and Vendor ID of your Card Reader:
 	+ Any\_Internal\_SD\_Card\_Reader\_1\_00
 	+ Fake Apple Card Reader Device
 	+ Fake Apple Card Reader Interface
@@ -112,5 +89,4 @@ You will see a bunch of plist files here, which are power profiles for new Mac m
 	/System/Library/Extensions/AppleGraphicsPowerManagement.kext/Contents
 		**Step 2:**
 
-* Open Info.plist.
-* Navigate into _IOKitPersonalities -> AGPM -> Machines -> [Your Board-id] -> IGPU -> Heuristic_.* Change the value of _GT2Floor_ and _GT3Floor_ properties to _6_. This will enable iGPU to run at 300MHz at idle.Finally save the plist files, rebuild kext cache and restart. You can use Intel Power Gadget (it has a bug that will display the triple of your real iGPU frequency) or _AppleIntelInfo.kext_ to verify if the changes are in effect.Actually, I included 2 dummy kexts in the installation pack namely _AppleGraphicsPowerManagement\_K501LX.kext_ and _X86PlatformPlugin\_K501LX.kext_, which contain the modified power profiles. You just have to install these two kexts to get the effect, thus no need to modify the original kexts. :grin:
+* Open _Info.plist_, then navigate into _IOKitPersonalities -> AGPM -> Machines -> [Your Board-id] -> IGPU -> Heuristic_ property.* Change the value of _GT2Floor_ and _GT3Floor_ properties to _6_. This will enable iGPU to run at 300MHz at idle.Finally save the plist files, rebuild kext cache and restart. You can use Intel Power Gadget (it has a bug that will display the triple of your real iGPU frequency) or _AppleIntelInfo.kext_ to verify if the changes are in effect.Actually, I included 2 dummy kexts in the installation pack namely _AppleGraphicsPowerManagement\_K501LX.kext_ and _X86PlatformPlugin\_K501LX.kext_, which contain the modified power profiles. You just have to install these two kexts to get the effect, thus no need to modify the original kexts. :grin:

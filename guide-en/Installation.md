@@ -22,13 +22,12 @@
 - Click Continue -> Agree.
 - Select the destination partition, then click Install.
 - Wait for the installer to complete Phase 1, then it will automatically restart your computer.
-	+ Although the installer will display _About a second remaining_, but you will have to wait 5 – 10 minutes actually, so please be patient. **Step 6:**
+	+ Although the installer will display _About a second remaining_, but you may have to wait 5 – 10 minutes actually, so please be patient. **Step 6:**
 
 - Perform **Step 2** and **Step 3** to boot into your installation USB.
 - The OS X Installer window will appear and continue Phase 2 to install Mac OS X to your partition. Upon completion, your computer will automatically restart.**Step 7:**
 
-- Perform **Step 2** to start Clover Bootloader
-- Select and boot into your OS X partition instead of the installation USB.
+- Perform **Step 2** to start Clover Bootloader. However, select and boot into your OS X partition instead of the installation USB.
 - After booting successfully, the wizard to set up a new Mac will appear.**Step 8:**
 
 - Follow the instructions to set up Mac OS X on your Hackintosh and create your account. It is recommended to set up a local account instead of using your Apple ID.

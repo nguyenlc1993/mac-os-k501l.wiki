@@ -21,12 +21,13 @@
 - Bấm Continue -> Agree.
 - Chọn phân vùng cài Mac và bấm Install.
 - Đợi cho trình cài đặt chạy xong Phase 1, máy sẽ tự khởi động lại.
-	+ Mặc dù trình cài đặt sẽ thông báo là _About a second remaining_, nhưng thực tế bạn sẽ phải chờ khoảng 5 – 10 phút.**Bước 6:**
+	+ Mặc dù trình cài đặt thông báo là _About a second remaining_, nhưng thực tế bạn sẽ phải chờ khoảng 5 – 10 phút.**Bước 6:**
 
-- Làm theo **Bước 2** và **Bước 3** để boot vào USB.
+- Làm theo **Bước 2** và **Bước 3** để boot vào USB cài đặt.
 - Trình cài đặt sẽ thực hiện Phase 2 để cài Mac OS X vào ổ cứng máy bạn, sau khi xong máy sẽ tự khởi động lại.**Bước 7:**
-- Làm theo **Bước 2** để khởi chạy Clover Bootloader.
-- Thay vì boot vào USB thì bạn sẽ boot vào phân vùng Mac OS X.
+
+- Làm theo **Bước 2** để khởi chạy Clover Bootloader, tuy nhiên thay vì boot vào USB thì bạn sẽ boot vào phân vùng Mac OS X.
 - Sau khi boot thành công, giao diện thiết lập Mac cho máy mới sẽ hiện ra.**Bước 8:**
+
 - Làm theo hướng dẫn để thiết lập Mac OS X và tạo account. Lưu ý là nên tạo local account thay vì đăng nhập bằng Apple ID.
 - Sau khi hoàn thành xong, giao diện OS X El Capitan sẽ hiện ra.Mac OS X thật đẹp phải không nào, nhưng như vậy vẫn chưa xong đâu nhé. :wink:
