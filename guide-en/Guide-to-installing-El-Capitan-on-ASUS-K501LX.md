@@ -1,6 +1,6 @@
 <div align="center">
-	<a href="wiki/images/Logo.png">
-		<img src="wiki/images/Logo.png" alt="Click to display full-size image" height="50%" width="50%"/>
+	<a href="images/Logo.png">
+		<img src="images/Logo.png" alt="Click to display full-size image" height="50%" width="50%"/>
 	</a>
 </div>
 
@@ -17,4 +17,3 @@ A-3. [[How to generate proper serials for use in SMBIOS]]
 A-4. [[Information about patching AppleHDA]]  
 [[References]]  
 [[Manual update sources]]
-
