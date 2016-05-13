@@ -48,11 +48,8 @@
 </table>
 **Step 5:** Modify your config.plist.
 
-- Browse into _/EFI/CLOVER/_ folder.
-- Open your _config.plist_ with a plist editor.
-	+ You can use _Property List Editor.app_ included in my installation package.
-- Follow [[Appendix A-3 | How to generate proper serials for use in SMBIOS]] to generate your own system serial + board serial, then apply it into SMBIOS section in your _config.plist_.- Finally, save your _config.plist_.
-
-and now your installation USB is ready for use.
+- Browse into _/EFI/CLOVER/_ folder, then open your _config.plist_ with a plist editor (e.g: XCode or PlistEditPro).
+	+ You can also use _Property List Editor.app_ included in my installation package.
+- Follow [[Appendix A-3 | How to generate proper serials for use in SMBIOS]] to generate your own system serial + board serial, then apply it into SMBIOS section in your _config.plist_.Finally, save your _config.plist_, and now your installation USB is ready for use.
 [el-capitan-k501lx-releases]: http://bit.ly/el-capitan-k501lx-releases
 [hackintosh-support-tools-k501lx]: http://bit.ly/hackintosh-support-tools-k501lx

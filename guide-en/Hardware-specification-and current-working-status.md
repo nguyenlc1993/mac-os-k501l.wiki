@@ -1,4 +1,5 @@
 ##1. General information
+
 - Model: ASUS K501LX - DM083D- Platform: Broadwell- Design: Portable
 	+ Weight: 2.0 kg
 	+ Dimensions: 382 x 255 x 21.7 mm- Website: <https://www.asus.com/en/Notebooks/K501LX/>There are several versions of K501LX model selling on the market, each has differences in:
@@ -25,10 +26,10 @@
 * Model:	- Qualcomm Atheros AR9485 (bundled).
 	- Dell Wireless DW1702 - chip Atheros AR9285 (replacement).
 * Status: The bundled one did not work. The replaced one worked.* Method (for Dell DW1702):
-	- Install AtherosARPT.kext to inject supported device IDs.	- Modify the card’s ROM to fix ‘ATHR: Unknown Locale 60’ warning.#### Bluetooth* Model: Dell Wireless DW1702 - chip Atheros AR3011 (replacement).* Status: Worked.* Method:	- Natively recognized by OS X.	- Install BTFirmwareUploader.kext to load firmware at boot.#### Webcam* Model: USB2.0 VGA UVC Webcam.* Status: Worked.
+	- Install AtherosARPT.kext to inject supported device IDs.	- Modify the card’s ROM to fix ‘ATHR: Unknown Locale 60’ warning.#### Bluetooth* Model: Dell Wireless DW1702 - bluetooth chip Atheros AR3011 (replacement).* Status: Worked.* Method:	- Natively recognized by OS X.	- Install BTFirmwareUploader.kext to load firmware at boot.#### Webcam* Model: USB2.0 VGA UVC Webcam.* Status: Worked.
 * Method:	- Natively recognized by OS X.	- Install CustomPeripheral.kext to fake device information into FaceTime HD Camera.
 
-#### Card Reader* Model: Realtek USB2.0 SD Card Reader.* Status: Not working (recognized but no power supplied).* Method: Routing USB2.0 ports to EHCI controller may help.#### Audio* Model:
+#### Card Reader* Model: Realtek USB2.0 SD Card Reader.* Status: Not working (recognized but no power supplied).* Method: Routing USB2.0 ports to EHCI controller may help (not tested yet).#### Audio* Model:
 	- Realtek ALC233.
 	- Intel HDMI Audio.
 * Status:
