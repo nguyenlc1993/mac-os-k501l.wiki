@@ -1,5 +1,5 @@
 ##1. Requirements
-- A working Mac or Hackintosh.- Install OS X El Capitan.app downloaded from App Store.- Installation pack for ASUS K501LX (download [here][el-capitan-k501lx-releases]).
+- A working Mac or Hackintosh.- _Install OS X El Capitan.app_ downloaded from App Store.- Installation pack for ASUS K501LX (download [here][el-capitan-k501lx-releases]).
 - Tools to support the installation process (download [here][hackintosh-support-tools-k501lx]):
 	+ EFI Mounter v3
 	+ IORegistryExplorer v2.1
@@ -10,10 +10,8 @@
 	+ You can visit the product’s website to download BIOS updates.
 	+ At the time of writing, the latest BIOS version for K501LX model is 206.##2. How to make the installation USB**Step 1:** Unzip the installation pack on your Desktop.**Step 2:** Erase your USB with Disk Utility.
 
-- Remember to set Scheme as _GUID Partition Map_ and Name as _install\_osx_ before clicking Erase.**Step 3:** Extract OS X setup to your USB.
-
-- Open Terminal and run this command (password required):
-		sudo /Applications/Install\ OS\ X\ El\ Capitan.app/Contents/Resources/createinstallmedia --volume /Volumes/install_osx --applicationpath /Applications/Install\ OS\ X\ El\ Capitan.app --nointeraction	+ The time _createinstallmedia_ will take depends on your flash drive speed, which is usually 5 – 15 minutes.**Step 4:** Copy necessary files to EFI partition on your USB.
+- Remember to set Scheme as _GUID Partition Map_ and Name as _install\_osx_ before clicking Erase.**Step 3:** Open Terminal and run this command to extract the Mac OS X setup to your USB (password required):
+	sudo /Applications/Install\ OS\ X\ El\ Capitan.app/Contents/Resources/createinstallmedia --volume /Volumes/install_osx --applicationpath /Applications/Install\ OS\ X\ El\ Capitan.app --nointeractionThe time _createinstallmedia_ will take depends on your flash drive speed, which is usually 5 – 15 minutes.**Step 4:**
 
 - Open EFI Mounter, then mount the EFI partition on your USB.
 - Copy the _EFI_ folder in the installation pack to the mounted EFI partition.- Copy the following files in the installation pack to their appropriate paths in the EFI partition:<table>
@@ -46,10 +44,10 @@
 		<td>/EFI/CLOVER/</td>
 	</tr>
 </table>
-**Step 5:** Modify your config.plist.
+**Step 5:**
 
 - Browse into _/EFI/CLOVER/_ folder, then open your _config.plist_ with a plist editor (e.g: XCode or PlistEditPro).
 	+ You can also use _Property List Editor.app_ included in my installation package.
-- Follow [[Appendix A-3 | How to generate proper serials for use in SMBIOS]] to generate your own system serial + board serial, then apply it into SMBIOS section in your _config.plist_.Finally, save your _config.plist_, and now your installation USB is ready for use.
+- Follow [[Appendix A-3 | How to generate proper serials for use in SMBIOS]] to generate your own system serial + board serial, then apply it into SMBIOS section in your _config.plist_.Finally, save your _config.plist_, and now your installation USB is ready for use. :grin:
 [el-capitan-k501lx-releases]: http://bit.ly/el-capitan-k501lx-releases
 [hackintosh-support-tools-k501lx]: http://bit.ly/hackintosh-support-tools-k501lx
