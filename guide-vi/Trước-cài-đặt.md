@@ -45,5 +45,5 @@
 
 - Vào thư mục _/EFI/CLOVER/_, sau đó mở file _config.plist_ bằng một công cụ chỉnh sửa plist (VD: XCode hoặc PlistEditPro).
 	+ Bạn cũng có thể dùng _Property List Editor.app_ đi kèm trong gói cài đặt.
-- Làm theo chỉ dẫn ở [[Phụ lục A-3]] để tạo system serial & board serial cho máy bạn, sau đó áp dụng chúng vào mục SMBIOS trong _config.plist_.Cuối cùng, bạn lưu file _config.plist_ lại, và USB cài đặt đã sẵn sàng để sử dụng rồi đó. :grin:[el-capitan-k501lx-releases]: http://bit.ly/el-capitan-k501lx-releases
+- Làm theo chỉ dẫn ở [[Phụ lục A-3 | Hướng dẫn tạo serial để dùng trong SMBIOS]] để tạo system serial & board serial cho máy bạn, sau đó áp dụng chúng vào mục SMBIOS trong _config.plist_.Cuối cùng, bạn lưu file _config.plist_ lại, và USB cài đặt đã sẵn sàng để sử dụng rồi đó. :grin:[el-capitan-k501lx-releases]: http://bit.ly/el-capitan-k501lx-releases
 [hackintosh-support-tools-k501lx]: http://bit.ly/hackintosh-support-tools-k501lx
