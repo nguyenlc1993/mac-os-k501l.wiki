@@ -1,6 +1,6 @@
 <div align="center">
 	<a href="images/Logo.png">
-		<img src="images/Logo.png" alt="Click to display full-size image" height="50%" width="50%"/>
+		<img src="images/Logo_m.png" alt="Click to display full-size image"/>
 	</a>
 </div>
 

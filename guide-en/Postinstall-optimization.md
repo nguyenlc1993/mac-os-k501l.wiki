@@ -7,7 +7,7 @@ The script will automatically detect your CPU and generate the SSDT.aml.
 - When it ask _Do you want to copy /Users/nguyen/Library/ssdtPRGen/ssdt.aml to /Extra/ssdt.aml (y/n)?_, answer No.
 - For the later questions you may choose No.<div align="center">
 	<a href="images/ssdtPRGen.png">
-		<img src="images/ssdtPRGen.png" alt="Click to display full-size image" height="50%" width="50%"/>
+		<img src="images/ssdtPRGen_m.png" alt="Click to display full-size image"/>
 	</a>
 </div>
 **Step 2:** Open Finder, click menu _Go -> Go to Folder…_, enter _~/Library/ssdtPRGen_, then click Go. You will see your generated _SSDT.aml_ in the opened _ssdtPRGen_ folder.**Step 3:** Mount the EFI partition with EFI Mounter, then copy the _SSDT.aml_ file to _/EFI/CLOVER/ACPI/patched_ folder for use.To check whether P-States are fully recognized, you can:
@@ -18,7 +18,7 @@ The script will automatically detect your CPU and generate the SSDT.aml.
 Luckily, Mac OS X does support a mode called HiDPI (that combine several pixels into one, which is the display method on MacBook Pro Retina). To turn on this mode, you should do the following steps:**Step 1:** Open Terminal, run the following command to enable HiDPI mode, then restart your computer:	sudo defaults write /Library/Preferences/com.apple.windowserver.plist DisplayResolutionEnabled -bool true
 **Step 2:** Install SwitchResX. Then click on the app’s icon on the menu bar and select the _1280x720 HiDPI_ entry. That will scale up everything to 150%, but details are still sharp like at native resolution.<div align="center">
 	<a href="images/ChangeResolution.png">
-		<img src="images/ChangeResolution.png" alt="Click to display full-size image" height="50%" width="50%"/>
+		<img src="images/ChangeResolution_m.png" alt="Click to display full-size image"/>
 	</a>
 </div>
 In addition, ASUS has a utility called Splendid that makes the display color more dynamic or eye-friendly. The utility’s mechanism is to activate the proper color profile for your display, and it can be brought to Mac OS X. The steps are as follow:**Step 1:**
@@ -27,7 +27,7 @@ Luckily, Mac OS X does support a mode called HiDPI (that combine several pixels 
 - Get your monitor’s Vendor ID and Product ID. Then byte-flip the Vendor ID and combine with the Product ID.
 	+ For example, the monitor on my laptop is produced by AU Optronics with Vendor ID 0x06AF and Product ID 0x38ED. Therefore the final result would be 0xAF0638ED.<div align="center">
 	<a href="images/ReadMonitorInformation.png">
-		<img src="images/ReadMonitorInformation.png" alt="Click to display full-size image" height="50%" width="50%"/>
+		<img src="images/ReadMonitorInformation_m.png" alt="Click to display full-size image"/>
 	</a>
 </div>
 **Step 2:**
@@ -39,7 +39,7 @@ Luckily, Mac OS X does support a mode called HiDPI (that combine several pixels 
 
 Finally click the SwitchResX icon in menu bar, select _Color Profile_ menu, apply the installed color profile and enjoy.<div align="center">
 	<a href="images/ChangeColorProfile.png">
-		<img src="images/ChangeColorProfile.png" alt="Click to display full-size image" height="50%" width="50%"/>
+		<img src="images/ChangeColorProfile_m.png" alt="Click to display full-size image"/>
 	</a>
 </div>
 ##3. Fake Card Reader and Webcam to Apple’s built-in devicesTo fake your SD Card Reader into Apple’s Built-In Card Reader, and Webcam into FaceTime HD Camera, we will use _CustomPeripheral.kext_. The steps are as follow:**Note:** This kext doesn’t help you to make card reader and webcam working, its purpose is faking information only. You should rather check if there was any issue with your USB controller.**Step 1:**
@@ -49,7 +49,7 @@ Finally click the SwitchResX icon in menu bar, select _Color Profile_ menu, appl
 - Select the _USB2.0-CRW_ entry (which is your Card Reader), get the Product ID and Vendor ID of the device, then convert them to decimal number.
 	+ For example, my card reader has Product ID of 297 (0x0129) and Vendor ID of 3034 (0x0BDA).
 - Do the same things for _USB2.0 VGA UVC Webcam_ entry (which is your Webcam).	+ For example, mine has Product ID of 46211 (0xB483) and Vendor ID of 1266 (0x04F2).<div align="center">
-	<a href="images/CardReaderIDBeforeFake.png"><img src="images/CardReaderIDBeforeFake.png" alt="Click to display full-size image" height="50%" width="50%"/></a><a href="images/WebcamIDBeforeFake.png"><img src="images/WebcamIDBeforeFake.png" alt="Click to display full-size image" height="50%" width="50%"/></a>
+	<a href="images/CardReaderIDBeforeFake.png"><img src="images/CardReaderIDBeforeFake_m.png" alt="Click to display full-size image"/></a><a href="images/WebcamIDBeforeFake.png"><img src="images/WebcamIDBeforeFake_m.png" alt="Click to display full-size image"/></a>
 </div>
 **Step 2:** Right-click the _CustomPeripheral.kext_, select _Show Package Contents_. Then open _Info.plist_ file in the _Contents_ folder.**Step 3:** Expand the _IOKitPersonalities_ property, and you will see a bunch of sub-properties inside it.
 - Change the value of _idProduct_ and _idVendor_ keys inside the following sub-properties to the converted Product ID and Vendor ID of your Card Reader:
@@ -62,7 +62,7 @@ Finally click the SwitchResX icon in menu bar, select _Color Profile_ menu, appl
 	+ Fake Built-in FaceTime HD Camera Interface A
 	+ Fake Built-in FaceTime HD Camera Interface B
 	After editing, save the _Info.plist_ file and install _CustomPeripheral.kext_ to _/Library/Extensions_.<div align="center">
-	<a href="images/CardReaderIDAfterFake.png"><img src="images/CardReaderIDAfterFake.png" alt="Click to display full-size image" height="50%" width="50%"/></a><a href="images/WebcamIDAfterFake.png"><img src="images/WebcamIDAfterFake.png" alt="Click to display full-size image" height="50%" width="50%"/></a><a href="images/WebcamRecognizedFaceTimeHD.png"><img src="images/WebcamRecognizedFaceTimeHD.png" alt="Click to display full-size image" height="50%" width="50%"/></a>
+	<a href="images/CardReaderIDAfterFake.png"><img src="images/CardReaderIDAfterFake_m.png" alt="Click to display full-size image"/></a><a href="images/WebcamIDAfterFake.png"><img src="images/WebcamIDAfterFake_m.png" alt="Click to display full-size image"/></a><a href="images/WebcamRecognizedFaceTimeHD.png"><img src="images/WebcamRecognizedFaceTimeHD_m.png" alt="Click to display full-size image"/></a>
 </div>
 ##4. Configure Touchpad and KeyboardTo do this, you have to open the _Info.plist_ file inside _ApplePS2SmartTouchpad.kext_ or _AsusNBFnKeys.kext_, browse into _IOKitPersonalities -> Smart-Pad / AsusNBFnKeys -> Preferences_ property, then change the configuration. For details about the meaning and possible values of each property, please read the following guides:- [Details about the Smart Touchpad driver Features](http://forum.osxlatitude.com/index.php?/topic/5966-details-about-the-smart-touchpad-driver-features/)- [Details about the Enhanced Keyboard for Smart Touchpad driver](http://forum.osxlatitude.com/index.php?/topic/5969-details-about-the-enhanced-keyboard-for-smart-touchpad-driver/)The original preferences of these kexts are kept originally, except for the following keys:
 
