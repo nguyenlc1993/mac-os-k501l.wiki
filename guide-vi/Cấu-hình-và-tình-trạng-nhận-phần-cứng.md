@@ -5,11 +5,7 @@
 * Tình trạng:	- Speedstep nhận đủ P-State.	- CPU/iGPU có thể giảm xung nhịp xuống 800MHz/600MHz ở trạng thái nghỉ.
 * Phương thức:	- Dùng SSDT.aml tạo bởi script ssdtPRGen.sh của Pike R. Alpha.	- Cài X86PlatformPlugin\_K501LX.kext và AppleGraphicsPowerManagement\_K501LX.kext để giảm xung nhịp CPU/iGPU.#### Đồ họa tích hợp* Model: Intel HD Graphics 5500.* Tình trạng:
 	- Nhận full QE/CI, tín hiệu hiển thị tốt.	- Xuất HDMI ngon lành.
-* PHương thức:	- Chỉnh Pre-DVMT Allocated trong BIOS lên 64/128MB.	- Inject ig-platform-id = 0x16160002 trong config.plist hoặc DSDT.
-	- Patch AppleIntelBDWFramebuffer.kext on-the-fly trong config.plist để:
-		+ Sửa cổng kết nối về HDMI.
-		+ Khắc phục vấn đề màn hình đen khi sleep.
-		+ Khắc phục vấn đề màn hình đen khi rút cáp HDMI.#### Đồ họa rời* Model: nVidia GeForce GTX 950M.* Tình trạng: do công nghệ đồ họa kép nVidia Optimus không được OS X hỗ trợ nên mình chọn tắt card rời để tiết kiệm pin.* Phương thức: Patch DSDT để tắt card rời.#### Màn hình* Model: LCD 15.6", độ phân giải 1920x1080, kết nối eDP.* Tình trạng:
+* PHương thức:	- Chỉnh Pre-DVMT Allocated trong BIOS lên 64/128MB.	- Inject ig-platform-id = 0x16260006 trong config.plist hoặc DSDT.#### Đồ họa rời* Model: nVidia GeForce GTX 950M.* Tình trạng: do công nghệ đồ họa kép nVidia Optimus không được OS X hỗ trợ nên mình chọn tắt card rời để tiết kiệm pin.* Phương thức: Patch DSDT để tắt card rời.#### Màn hình* Model: LCD 15.6", độ phân giải 1920x1080, kết nối eDP.* Tình trạng:
 	- Nhận full độ phân giải, chỉnh được độ sáng.
 	- Hỗ trợ HiDPI và Splendid Color Profile.* Phương thức:	- Cài IntelBacklight.kext + patch DSDT để nhận chỉnh độ sáng.	- Dùng SwitchResX nếu muốn chuyển sang 1280x720 HiDPI.	- Xuất color profile tương ứng với màn hình từ Splendid Utility.#### Ổ cứng* Model:
 	- Seagate HDD 500GB 5400rpm.	- Samsung SSD 850 EVO M2 256GB.* Tình trạng: Nhận cả 2 ổ cứng, hỗ trợ TRIM cho SSD.* Phương thức: Patch IOAHCIBlockStorage on-the-fly trong config.plist để bật TRIM.#### LAN* Model: Realtek RTL8111 Gigabit Ethernet.* Tình trạng: Nhận, kết nối mạng ngon lành.* Phương thức: Cài RealtekRTL8111.kext#### Wi-Fi* Model:
@@ -24,7 +20,7 @@
 		+ Nạp layout-id = 3 trong config.plist hoặc DSDT.
 		+ Patch AppleHDA.kext on-the-fly trong config.plist.	- Intel HDMI audio:
 		+ Nạp layout-id = 3, hda-gfx = onboard-1 trong device HDAU và IGPU.
-		+ Patch AppleIntelBDWFramebuffer on-the-fly trong config.plist.	- Cài CodecCommander.kext để enable lại âm thanh sau khi sleep.#### USB* Model: Intel 9 Series USB (2 cổng USB 3.0 Port + 2 cổng USB 2.0).* Tình trạng:
+		+ Patch AppleIntelBDWFramebuffer.kext on-the-fly trong config.plist để sửa cổng kết nối về HDMI.	- Cài CodecCommander.kext để enable lại âm thanh sau khi sleep.#### USB* Model: Intel 9 Series USB (2 cổng USB 3.0 Port + 2 cổng USB 2.0).* Tình trạng:
 	- Nhận đủ 4 cổng, full speed USB 3.0.
 	- Không bị lỗi instant wake (vừa vào chế độ sleep thì máy bật trở lại).
 * Phương thức:	- Thêm DSDT patch vào config.plist để rename EHCx thành EH0x.	- Nạp thuộc tính USB vào config.plist.	- Patch DSDT để fix lỗi instant wake.#### Pin* Model: Pin Li-Ion 3 Cell 48Wh (dùng khoảng 4 - 6 tiếng).* Tình trạng: Nhận thông số, trạng thái pin đầy đủ.* Phương thức: Cài ACPIBatteryManager.kext + patch DSDT.#### Touchpad* Model: ELAN Touchpad với ASUS Smart Gesture.* Tình trạng: Nhận, hỗ trợ các cử chỉ đa điểm (tối đa 5 ngón).* Phương thức: Cài ApplePS2SmartTouchpad.kext.#### Bàn phím* Model: Bàn phím full-size, các phím chức năng chuẩn ASUS, có backlit.* Tình trạng:
