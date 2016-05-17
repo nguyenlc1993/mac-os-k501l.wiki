@@ -19,7 +19,7 @@ Các bước tạo serial bằng script như sau:
 **Bước 1:** Mở Terminal và chạy script bằng câu lệnh:
 	python [đường dẫn tới SerialGen_xxx.py]
 	
-Chẳng hạn nếu bạn giải nén gói cài đặt ra Desktop và bạn muốn tạo serial cho model MacBookPro12,1, thì câu lệnh để chạy script sẽ là:
+Chẳng hạn nếu bạn giải nén gói cài đặt ra Desktop và bạn muốn tạo serial cho model MacBookPro12,1, thì câu lệnh để chạy script sẽ có dạng như sau:
 
 	python ~/Desktop/el-capitan-k501lx/Config/SerialGen/SerialGen_MBP121.py
 
