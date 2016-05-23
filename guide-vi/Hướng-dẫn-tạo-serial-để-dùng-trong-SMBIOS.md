@@ -31,11 +31,10 @@ Chẳng hạn nếu bạn giải nén gói cài đặt ra Desktop và bạn mu�
 
 **Bước 5:** Mở file _config.plist_ của bạn trong _/EFI/CLOVER_ và file _config.plist_ được tạo ra trên Desktop. Sau đó chép đè mục SMBIOS trong _config.plist_ tạo bởi script thay cho mục SMBIOS trong _config.plist_ của bạn.
 
-**Bước 6:** Nếu bạn muốn dùng một UUID khác thay vì UUID của máy bạn thì làm như sau:
+**Bước 6:** Do SMBIOS của ASUS K501LX bị lỗi không thể lấy được System UUID, nên bạn sẽ phải dùng một custom UUID. Cách làm như sau:
 
 - Mở Terminal, chạy lệnh _uuidgen_ vài lần để tạo UUID ngẫu nhiên.
 - Áp dụng UUID mà bạn đã tạo vào thuộc tính _config.plist -> SMBIOS -> SmUUID_.
-
-Do SMBIOS của máy ASUS K501LX không gặp lỗi SId (System UUID thay đổi sau mỗi lần khởi động lại máy) nên không cần phải dùng custom UUID, trừ khi mà bạn cài nhiều bản OS X trên ổ cứng và mỗi bản dùng một bộ serial khác nhau.
+- Đặt thuộc tính _config.plist -> SystemParameters -> InjectSystemID_ thành Yes.
 
 **Bước 7:** Sau khi chỉnh sửa xong, bạn lưu file _config.plist_ lại và tạo một bản backup để sau này nếu có cài đặt lại thì vẫn dùng bộ serial cũ.

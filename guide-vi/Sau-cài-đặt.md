@@ -5,7 +5,12 @@
 - Copy thư mục _EFI_ ở ngoài Desktop vào trong phân vùng.**Bước 2:**
 
 - Mở thư mục _Kexts_ trong gói cài đặt.
-- Cài tất cả các kext trong đó vào _/Library/Extensions_ (thay vì _/System/Library/Extensions_) bằng KCPM Utility Pro, ngoại trừ CustomPeripheral.kext thì sẽ cài sau vì phải chỉnh lại Info.plist.**Bước 3:**
+- Cài tất cả các kext trong đó vào _/Library/Extensions_ (thay vì _/System/Library/Extensions_) bằng KCPM Utility Pro, ngoại trừ CustomPeripheral.kext thì sẽ cài sau vì phải chỉnh lại Info.plist.
+- Khi bạn khởi động lại máy, Mac OS X sẽ rebuild kext cache, nhưng vì quá trình này rất mất thời gian nên có thể bạn sẽ muốn rebuild cache thủ công. Nếu vậy bạn mở Terminal và chạy dòng lệnh sau:
+
+		sudo kextcache -u / -v 6
+	
+	Thời gian để rebuild cache sẽ vào khoảng 5 - 10 phút.**Bước 3:**
 
 - Khởi động lại máy, vào thiết lập BIOS.
 - Vào mục _Boot_, chọn _Add New Boot Option_ để thiết lập boot entry khởi động Clover.

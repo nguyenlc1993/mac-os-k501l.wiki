@@ -7,7 +7,12 @@
 
 - Open the _Kexts_ folder in your installation pack.
 - Install all the kexts provided to _/Library/Extensions_ (not _/System/Library/Extensions_) with KCPM Utility Pro, except CustomPeripheral.kext.
-	+ CustomPeripheral.kext should be installed later, as it requires Info.plist modification.**Step 3:**
+	+ CustomPeripheral.kext should be installed later, as it requires Info.plist modification.
+- The kext cache will be rebuilt at the time when you restart your computer, but as this process may take a long time, you may want to rebuild the cache by yourself. If so, open Terminal and run the following command:
+
+		sudo kextcache -u / -v 6
+
+	It may take about 5 - 10 minutes for the kext cache to be rebuilt.**Step 3:**
 
 - Restart your computer, then enter BIOS settings.
 - Browse into _Boot_ tab, then select _Add New Boot Option_ to create a new UEFI boot entry.
