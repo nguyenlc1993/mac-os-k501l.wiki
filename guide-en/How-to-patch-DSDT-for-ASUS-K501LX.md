@@ -5,7 +5,7 @@ From now on, you will work with that _DSDT.dsl_ file, while the _origin_ folder 
 
 - Some of the patches are basically kept unchanged from the original version.
 - Some are modified to work on K501LX’s DSDT (all the modifications are listed in the changelog at the beginning of the patches).
-- A few patches are made for specific hardwares (like Ethernet_RTL8111, WiFi_DW1702, etc.).
+- A few patches are made for specific hardwares (like Ethernet\_RTL8111, WiFi\_DW1702, etc.).
 
 All the patches are selected, modified and tested by me, so there’s no need to apply any other patches, just using them is enough to successfully patch your K501LX’s DSDT.It is worth mentioning that many of the patches became deprecated, as I migrated the rename patches and IOReg injection patches to config.plist. The benefits of this movement are:
 - As Clover applies the rename patches to not only DSDT but also SSDT tables, the SSDT files are not needed to be manually patched anymore.- The problem that the Clover’s FixRegion patch is not applicable to custom SSDT files is now eliminated.- The number of required patches decreased considerably. - It is now easier to modify the IOReg properties to be injected, as they are now in config.plist.The deprecated patches are kept in a subfolder for learning purpose, and should not be applied to your DSDT.The patching steps are as follow:- Open _DSDT.dsl_ file with MaciASL.

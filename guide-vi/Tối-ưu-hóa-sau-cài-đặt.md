@@ -3,9 +3,7 @@
 - Nếu có warning gì bạn cứ chọn Yes.
 - Khi nó hỏi _Do you want to copy /Users/nguyen/Library/ssdtPRGen/ssdt.aml to /Extra/ssdt.aml (y/n)?_, bạn chọn No.
 - Các câu hỏi còn lại cũng chọn No.<div align="center">
-	<a href="images/ssdtPRGen.png">
-		<img src="images/ssdtPRGen_m.png" title="Click to display full-size image"/>
-	</a>
+	<a href="http://imgur.com/jYxCnGf"><img src="http://i.imgur.com/jYxCnGfm.png?1" title="source: imgur.com" /></a>
 </div>
 **Bước 3:** Mở Finder, vào menu _Go -> Go to Folder…_, nhập đường dẫn _~/Library/ssdtPRGen_ và bấm Go. Bạn sẽ thấy file SSDT.aml được tạo ra trong thư mục _ssdtPRGen_ vừa mở.**Bước 4:** Mount phân vùng EFI bằng EFI Mounter, sau đó copy file _SSDT.aml_ vào thư mục _/EFI/CLOVER/ACPI/patched_ để sử dụng.Để kiểm tra xem đã nhận đủ P-State chưa, các bạn có thể:
 
@@ -16,18 +14,14 @@ Thật may là Mac OS X hỗ trợ chế độ HiDPI (gộp nhiều pixel làm m
 **Bước 1:** Mở Terminal, chạy dòng lệnh sau để bật chế độ HiDPI rồi khởi động lại máy:	sudo defaults write /Library/Preferences/com.apple.windowserver.plist DisplayResolutionEnabled -bool true**Bước 2:** Cài SwitchResX. Click vào biểu tượng của SwitchResX trên menu bar và chọn độ phân giải _1280x720 HiDPI_. Khi đó font chữ và các đối tượng sẽ to lên 150% mà vẫn nét như ở native 1920x1080 vậy.
 
 <div align="center">
-	<a href="images/ChangeResolution.png">
-		<img src="images/ChangeResolution_m.png" title="Click to display full-size image"/>
-	</a>
+	<a href="http://imgur.com/3KVjj0h"><img src="http://i.imgur.com/3KVjj0hm.jpg" title="source: imgur.com" /></a>
 </div>Bên cạnh đó, các máy ASUS đều hỗ trợ tính năng Splendid giúp màu sắc hiển thị dịu mắt hoặc sống động hơn. Bản chất của nó là dùng Color Profile thích hợp với màn hình để làm thay đổi màu sắc hiển thị, như vậy để xài Splendid trên Mac OS X ta chỉ cần mượn Color Profile đó sang là xong. Cách làm như sau:**Bước 1:**
 
 - Mở SwitchResX Preferences, vào mục _Unknown Monitor_ ở dưới cùng của thanh bên trái.
 - Ghi lại Vendor ID và Product ID của màn hình máy bạn. Sau đó byte-flip Vendor ID của màn hình rồi ghép với Product ID.
 	+ Ví dụ như màn hình máy mình do AU Optronics sản xuất với Vendor ID 0x06AF và Product ID 0x38ED. Như vậy kết quả cuối cùng sẽ là 0xAF0638ED.
 <div align="center">
-	<a href="images/ReadMonitorInformation.png">
-		<img src="images/ReadMonitorInformation_m.png" title="Click to display full-size image"/>
-	</a>
+	<a href="http://imgur.com/v1aww6q"><img src="http://i.imgur.com/v1aww6qm.png?1" title="source: imgur.com" /></a>
 </div>
 **Bước 2:**
 
@@ -38,9 +32,7 @@ Thật may là Mac OS X hỗ trợ chế độ HiDPI (gộp nhiều pixel làm m
 
 Cuối cùng click vào biểu tượng của SwitchResX trên menu bar, áp dụng color profile bạn đã cài đặt và tận hưởng thành quả.
 <div align="center">
-	<a href="images/ChangeColorProfile.png">
-		<img src="images/ChangeColorProfile_m.png" title="Click to display full-size image"/>
-	</a>
+	<a href="http://imgur.com/H8vysMu"><img src="http://i.imgur.com/H8vysMum.jpg" title="source: imgur.com" /></a>
 </div>
 ##3. Fake thông tin Card Reader và WebcamĐể fake Card Reader trên máy bạn thành Built-In Card Reader của Apple, và Webcam thành FaceTime HD Camera, ta sẽ dùng _CustomPeripheral.kext_. Các bước phải làm như sau:**Lưu ý:** Kext này không giúp nhận Card Reader và Webcam mà chỉ fake thông tin. Nếu Card Reader / Webcam máy bạn không hoạt động thì bạn nên xem lại thiết lập USB.**Bước 1:**
 
@@ -49,7 +41,7 @@ Cuối cùng click vào biểu tượng của SwitchResX trên menu bar, áp d�
 - Chọn mục _USB2.0-CRW_ (tương ứng với Card Reader máy bạn), lấy giá trị Product ID và Vendor ID của thiết bị, sau đó chuyển từ hexadecimal về hệ thập phân.
 	+ Ví dụ với card reader máy mình: Product ID 297 (0x0129) và Vendor ID 3034 (0x0BDA).- Làm tương tự với mục _USB2.0 VGA UVC Webcam_ (tương ứng với Webcam máy bạn).
 	+ Ví dụ với webcam máy mình: Product ID 46211 (0xB483) và Vendor ID 1266 (0x04F2).<div align="center">
-	<a href="images/CardReaderIDBeforeFake.png"><img src="images/CardReaderIDBeforeFake_m.png" title="Click to display full-size image"/></a><a href="images/WebcamIDBeforeFake.png"><img src="images/WebcamIDBeforeFake_m.png" title="Click to display full-size image"/></a>
+	<a href="http://imgur.com/3TD8Kv0"><img src="http://i.imgur.com/3TD8Kv0m.png?1" title="source: imgur.com" /></a><a href="http://imgur.com/cr283kz"><img src="http://i.imgur.com/cr283kzm.png?1" title="source: imgur.com" /></a><a href="http://imgur.com/Bhic3UI"><img src="http://i.imgur.com/Bhic3UIm.png?1" title="source: imgur.com" /></a>
 </div>
 **Bước 2:** Chuột phải vào _CustomPeripheral.kext_, chọn _Show Package Contents_. Sau đó mở file _Info.plist_ trong thư mục _Contents_.**Bước 3:** Mở mục _IOKitPersonalities_ ra, bạn sẽ thấy nhiều mục con ở trong này.
 - Chỉnh giá trị của _idProduct_ và _idVendor_ trong các mục sau thành giá trị Product ID và Vendor ID của Card Reader máy bạn (đã chuyển sang hệ thập phân):
@@ -62,7 +54,7 @@ Cuối cùng click vào biểu tượng của SwitchResX trên menu bar, áp d�
 	+ Fake Built-in FaceTime HD Camera Device
 	+ Fake Built-in FaceTime HD Camera Interface A
 	+ Fake Built-in FaceTime HD Camera Interface BSau khi sửa xong, lưu file _Info.plist_ lại và cài _CustomPeripheral.kext_ vào _/Library/Extensions_ là xong.<div align="center">
-	<a href="images/CardReaderIDAfterFake.png"><img src="images/CardReaderIDAfterFake_m.png" title="Click to display full-size image"/></a><a href="images/WebcamIDAfterFake.png"><img src="images/WebcamIDAfterFake_m.png" title="Click to display full-size image"/></a><a href="images/WebcamRecognizedFaceTimeHD.png"><img src="images/WebcamRecognizedFaceTimeHD_m.png" title="Click to display full-size image"/></a>
+	<a href="http://imgur.com/3TD8Kv0"><img src="http://i.imgur.com/3TD8Kv0m.png?1" title="source: imgur.com" /></a><a href="http://imgur.com/cr283kz"><img src="http://i.imgur.com/cr283kzm.png?1" title="source: imgur.com" /></a><a href="http://imgur.com/Bhic3UI"><img src="http://i.imgur.com/Bhic3UIm.png?1" title="source: imgur.com" /></a>
 </div>
 ##4. Chỉnh thiết lập Touchpad và KeyboardĐể làm điều này các bạn mở _Info.plist_ của _ApplePS2SmartTouchpad.kext_ và _AsusNBFnKeys.kext_, mở mục _IOKitPersonalities -> Smart-Pad / AsusNBFnKeys -> Preferences_ rồi chỉnh cấu hình trong đó. Chi tiết về giá trị cũng như tác dụng của mỗi thuộc tính trong mục Preferences các bạn tham khảo tại 2 link sau:- [Details about the Smart Touchpad driver Features](http://forum.osxlatitude.com/index.php?/topic/5966-details-about-the-smart-touchpad-driver-features/)- [Details about the Enhanced Keyboard for Smart Touchpad driver](http://forum.osxlatitude.com/index.php?/topic/5969-details-about-the-enhanced-keyboard-for-smart-touchpad-driver/)Hầu như các thiết lập mình đều giữ nguyên so với kext gốc, trừ những thiết lập sau:
 * **_ApplePS2SmartTouchpad - mục Preferences/Keyboard:_**

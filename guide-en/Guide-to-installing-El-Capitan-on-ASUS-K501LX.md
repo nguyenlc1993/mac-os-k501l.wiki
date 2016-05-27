@@ -1,7 +1,5 @@
 <div align="center">
-	<a href="images/Logo.png">
-		<img src="images/Logo_m.png" alt="Click to display full-size image"/>
-	</a>
+	<a href="http://imgur.com/rlZ46HQ"><img src="http://i.imgur.com/rlZ46HQm.png" title="source: imgur.com" /></a>
 </div>
 
 ##Contents

@@ -5,7 +5,7 @@ Giờ công việc của bạn là patch file _DSDT.dsl_ ngoài Desktop, còn th
 
 - Một số patch về cơ bản được giữ nguyên so với bản gốc.
 - Có một số patch được sửa đổi để phù hợp với DSDT của K501LX (các thay đổi so với bản gốc đều được mình ghi trong changelog của patch).
-- Có một vài patch được mình viết cho phần cứng cụ thể (như Ethernet_RTL8111, WiFi_DW1702, v.v.).
+- Có một vài patch được mình viết cho phần cứng cụ thể (như Ethernet\_RTL8111, WiFi\_DW1702, v.v.).
 
 Tất cả các patch đều đã được mình lựa chọn, sửa đổi và kiểm nghiệm nên các bạn chỉ cần dùng bộ patch này là sẽ patch thành công cho DSDT máy ASUS K501LX, không cần phải add repo hay patch thủ công gì cả.Cần phải nói thêm rằng rất nhiều patch trong số đó đã không còn cần thiết nữa sau khi mình chuyển các patch rename và inject IOReg vào config.plist. Việc này đem lại những lợi ích sau:
 - Các patch rename sẽ được apply tự động bởi Clover lên cả DSDT lẫn SSDT, vì vậy bạn không còn cần phải patch SSDT thủ công nữa.- Việc này cũng đồng thời giải quyết vấn đề FixRegion không áp dụng được với custom SSDT.- Số lượng patch cần áp dụng đã giảm đi đáng kể.- Các thuộc tính IOReg cần inject giờ đây có thể được chỉnh sửa dễ dàng trong config.plist.Các patch không cần thiết giờ đã được mình đưa vào một thư mục con bên trong thư mục Patches, và chỉ nên được dùng để tham khảo.Cách bước patch DSDT như sau:- Mở file _DSDT.dsl_ bằng MaciASL.

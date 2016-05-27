@@ -1,5 +1,5 @@
 <div align="center">
-	<img src="wiki/images/Logo_s.png"/>
+	<a href="http://imgur.com/rlZ46HQ"><img src="http://i.imgur.com/rlZ46HQt.png" title="source: imgur.com" /></a>
 	<h3><strong>Welcome to the wiki page of <a href="http://github.com/nguyenlc1993/el-capitan-k501lx">el-capitan-k501lx</a> project!</strong></h3>
 </div>
 
