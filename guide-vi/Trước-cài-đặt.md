@@ -3,7 +3,7 @@
 	+ EFI Mounter v3
 	+ IORegistryExplorer v2.1
 	+ KCPM Utility Pro v5.1
-	+ MaciASL v1.3
+	+ MaciASL v1.31-RM
 	+ Property List Editor v3.1- 1 USB từ 8GB trở lên.
 	+ Khuyến nghị: nên dùng USB 3.0 từ 16GB trở lên.- BIOS update lên phiên bản mới nhất.
 	+ Các bạn vào website của K501LX để tải các bản cập nhật BIOS.
@@ -26,7 +26,7 @@
 	</tr>
 	<tr>
 		<td>/Kexts/FakeSMC.kext</td>
-		<td rowspan="4">/EFI/CLOVER/kexts/10.11/</td>
+		<td rowspan="4">/EFI/CLOVER/kexts/Other/</td>
 	</tr>
 	<tr>
 		<td>/Kexts/ACPIBatteryManager.kext</td>
@@ -47,4 +47,4 @@
 	+ Bạn cũng có thể dùng _Property List Editor.app_ đi kèm trong gói cài đặt.
 - Làm theo chỉ dẫn ở [[Phụ lục A-3 | Hướng dẫn tạo serial để dùng trong SMBIOS]] để tạo system serial & board serial cho máy bạn, sau đó áp dụng chúng vào mục SMBIOS trong _config.plist_.
 	+ Mặc dù trong guide này sẽ tạo serial cho model MacBookPro12,1, mình vẫn cung cấp script cho model MacBookAir7,2 để các bạn test thử. Hiện giờ vẫn chưa rõ là model nào cho hiệu năng tốt hơn, mặc dù mình đoán là MacBookPro12,1.Cuối cùng, bạn lưu file _config.plist_ lại, và USB cài đặt đã sẵn sàng để sử dụng rồi đó. :grin:[el-capitan-k501lx-releases]: http://bit.ly/el-capitan-k501lx-releases
-[hackintosh-support-tools-k501lx]: http://bit.ly/hackintosh-support-tools-k501lx
+[hackintosh-support-tools-k501lx]: http://bit.ly/support-tools-k501lx-v1-0-1

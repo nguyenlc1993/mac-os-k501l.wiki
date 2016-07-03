@@ -4,7 +4,7 @@
 	+ EFI Mounter v3
 	+ IORegistryExplorer v2.1
 	+ KCPM Utility Pro v5.1
-	+ MaciASL v1.3
+	+ MaciASL v1.31-RM
 	+ Property List Editor v3.1- An USB flash drive with capacity of 8GB or higher.
 	+ Recommendation: an USB 3.0 flash drive with capacity of 16 GB.- BIOS updated to the latest version.
 	+ You can visit the product’s website to download BIOS updates.
@@ -28,7 +28,7 @@
 	</tr>
 	<tr>
 		<td>/Kexts/FakeSMC.kext</td>
-		<td rowspan="4">/EFI/CLOVER/kexts/10.11/</td>
+		<td rowspan="4">/EFI/CLOVER/kexts/Other/</td>
 	</tr>
 	<tr>
 		<td>/Kexts/ACPIBatteryManager.kext</td>
@@ -51,4 +51,4 @@
 - Follow [[Appendix A-3 | How to generate proper serials for use in SMBIOS]] to generate your own system serial + board serial, then apply it into SMBIOS section in your _config.plist_.
 	+ Although the Mac model of choice in this guide is MacBookPro12,1, I still include the script to generate serials for MacBookAir7,2 model. It is still unknown whether which model will give better performance, though I guess it should be MacBookPro12,1.Finally, save your _config.plist_, and now your installation USB is ready for use. :grin:
 [el-capitan-k501lx-releases]: http://bit.ly/el-capitan-k501lx-releases
-[hackintosh-support-tools-k501lx]: http://bit.ly/hackintosh-support-tools-k501lx
+[hackintosh-support-tools-k501lx]: http://bit.ly/support-tools-k501lx-v1-0-1

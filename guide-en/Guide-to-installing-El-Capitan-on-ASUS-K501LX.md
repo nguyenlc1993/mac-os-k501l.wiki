@@ -2,6 +2,8 @@
 	<a href="http://imgur.com/rlZ46HQ"><img src="http://i.imgur.com/rlZ46HQm.png" title="source: imgur.com" /></a>
 </div>
 
+If you have any question, please post them in the [topic](http://www.insanelymac.com/forum/topic/312356-guide-installing-el-capitan-on-asus-k501lx/) at InsanelyMac Forum.
+
 ##Contents
 [[Acknowledgement]]  
 I. [[Hardware specification and current working status]]  
