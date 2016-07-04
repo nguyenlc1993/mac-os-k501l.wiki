@@ -1,4 +1,5 @@
 ##Contents
+[[About the supported models]]  
 [[Acknowledgement]]  
 I. [[Hardware specification and current working status]]  
 II. [[Preinstallation]]  

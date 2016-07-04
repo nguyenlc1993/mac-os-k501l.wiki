@@ -1,4 +1,5 @@
 ##Mục lục
+[[Lưu ý về các dòng máy được hỗ trợ]]  
 [[Lời cảm ơn]]  
 I. [[Cấu hình và tình trạng nhận phần cứng]]  
 II. [[Trước cài đặt]]  

@@ -5,6 +5,7 @@
 Nếu bạn có câu hỏi gì cần được giải đáp, vui lòng truy cập [topic](http://osx.vn/threads/guide-cai-os-x-el-capitan-len-asus-k501lx.63125/) tại OSX.VN để đăng câu hỏi.
 
 ##Mục lục
+[[Lưu ý về các dòng máy được hỗ trợ]]  
 [[Lời cảm ơn]]  
 I. [[Cấu hình và tình trạng nhận phần cứng]]  
 II. [[Trước cài đặt]]  

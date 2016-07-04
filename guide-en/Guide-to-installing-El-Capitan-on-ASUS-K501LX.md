@@ -5,6 +5,7 @@
 If you have any question, please post them in the [topic](http://www.insanelymac.com/forum/topic/312356-guide-installing-el-capitan-on-asus-k501lx/) at InsanelyMac Forum.
 
 ##Contents
+[[About the supported models]]  
 [[Acknowledgement]]  
 I. [[Hardware specification and current working status]]  
 II. [[Preinstallation]]  
