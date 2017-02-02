@@ -1,28 +1,39 @@
-##1. Các công cụ cần thiết- Một máy Mac hoặc Hackintosh để tạo bộ cài.- _Install OS X El Capitan.app_ tải từ App Store.- Gói cài đặt cho ASUS K501LX (tải ở [đây][el-capitan-k501lx-releases]).
-- Các công cụ hỗ trợ (tải ở [đây][hackintosh-support-tools-k501lx]):
-	+ EFI Mounter v3
-	+ IORegistryExplorer v2.1
-	+ KCPM Utility Pro v5.1
-	+ MaciASL v1.31-RM
-	+ Property List Editor v3.1- 1 USB từ 8GB trở lên.
-	+ Khuyến nghị: nên dùng USB 3.0 từ 16GB trở lên.- BIOS update lên phiên bản mới nhất.
-	+ Các bạn vào website của K501LX để tải các bản cập nhật BIOS.
-	+ Phiên bản BIOS mới nhất tại thời điểm viết bài là 206.##2. Hướng dẫn tạo USB cài đặt**Bước 1:** Tải và giải nén gói cài đặt ra Desktop.**Bước 2:** Erase USB bằng Disk Utility.
+##1. Các công cụ cần thiết- Một máy Mac hoặc Hackintosh để tạo bộ cài đặt (nên có kết nối Internet).- Bộ cài Mac phiên bản mới nhất (nên tải từ Mac App Store hoặc tải ở [đây](http://macintosh.vn/forum/threads/tong-hop-link-download-bo-cai-tat-ca-cac-phien-ban-tu-10-8-den-10-12-link-fshare.109901/)).- Gói cài đặt cho ASUS K501L (tải ở [đây](https://github.com/nguyenlc1993/mac-os-k501l/releases)).
+- Các công cụ hỗ trợ (tải ở [đây](https://goo.gl/CciI0q) hoặc xem mục **Nguồn cập nhật thủ công** để tải về phiên bản mới nhất).
+- 1 USB từ 8GB trở lên (nên dùng USB 3.0 từ 16GB trở lên).- BIOS update lên phiên bản mới nhất.
+	+ Các bạn vào website của [K501LX]() hoặc [K501LB](https://www.asus.com/vn/Notebooks/K501LB/HelpDesk_Download/) để tải bản cập nhật BIOS.
+##2. Hướng dẫn tạo USB cài đặt**Bước 1:** Giải nén gói cài đặt và các công cụ ra Desktop.**Bước 2:** Tạo bộ cài macOS lên USB bằng 1 trong 2 phương pháp: createinstallmedia hoặc BaseBinaries clone.
 
-- Nhớ để Scheme là _GUID Partition Map_ và Name là _install\_osx_ trước khi click Erase.**Bước 3:** Mở Terminal và chạy dòng lệnh sau để tạo bộ cài đặt Mac OS X trên USB của bạn (yêu cầu password):	sudo /Applications/Install\ OS\ X\ El\ Capitan.app/Contents/Resources/createinstallmedia --volume /Volumes/install_osx --applicationpath /Applications/Install\ OS\ X\ El\ Capitan.app --nointeractionThời gian _createinstallmedia_ tạo bộ cài tùy thuộc vào tốc độ USB của bạn (khoảng 5 – 15 phút).**Bước 4:**
+Ví dụ nếu tạo bộ cài macOS Sierra bằng createinstallmedia thì cách làm sẽ như sau:
 
-- Chạy EFI Mounter, mount phân vùng EFI trên ổ USB.
-- Copy thư mục _EFI_ trong gói cài đặt vào phân vùng EFI trên USB.- Copy các file sau trong gói cài đặt vào vị trí đích tương ứng của chúng trên phân vùng EFI:<table>
+1. Erase USB bằng Disk Utility, trong đó đặt Scheme là _GUID Partition Map_ và Name là _install\_osx_.
+2. Mở Terminal và chạy dòng lệnh sau (yêu cầu password):
+		sudo /Applications/Install\ macOS\ Sierra.app/Contents/Resources/createinstallmedia --volume /Volumes/install_osx --applicationpath /Applications/Install\ macOS\ Sierra.app --nointeraction	Thời gian createinstallmedia tạo bộ cài sẽ vào khoảng 5 - 15 phút tùy vào tốc độ ghi của USB.**Bước 3:**
+
+1. Cài đặt Clover Bootloader lên phân vùng EFI của USB (có thể dùng Clover Configurator để tải Clover phiên bản mới nhất). Khi cài thì bạn đánh dấu những tùy chọn sau:
+	- Install for UEFI booting only + Install Clover in the ESP
+	- Themes
+		+ embedded
+	- Drivers64UEFI
+		+ CsmVideoDxe-64
+		+ OsxAptioFixDrv-64
+2. Vào thư mục _/EFI/CLOVER/drivers64UEFI_ trên phân vùng EFI của USB, xóa driver VBoxHfs-64.efi và thay bằng driver HFSPlus.efi (dùng Clover Configurator để cài driver hoặc tải ở [đây](https://github.com/JrCs/CloverGrowerPro/raw/master/Files/HFSPlus/X64/HFSPlus.efi)).
+
+	**Tip:** Để tăng tốc độ khởi động Clover thì bạn có thể xóa các driver không cần thiết trong thư mục drivers64UEFI và chỉ giữ lại những driver sau: CsmVideoDxe-64.efi, FSInject-64.efi, OsxAptioFixDrv-64.efi, OsxFatBinaryDrv-64.efi, HFSPlus.efi
+**Bước 4:** Copy các file sau trong gói cài đặt vào vị trí đích tương ứng của chúng trên phân vùng EFI:<table>
 	<tr>
 		<th>File nguồn (trong gói cài đặt)</th>
 		<th>Thư mục đích (trên phân vùng EFI)</th>
 	</tr>
 	<tr>
-		<td>/ACPI/DSDT.aml</td>
-		<td rowspan="2">/EFI/CLOVER/ACPI/patched/</td>
+		<td>/SSDT/SSDT-HACK-K501L.aml</td>
+		<td rowspan="3">/EFI/CLOVER/ACPI/patched/</td>
 	</tr>
 	<tr>
-		<td>/ACPI/[CPU Model]/SSDT.aml</td>
+		<td>/SSDT/SSDT-BATT-ASUS.aml</td>
+	</tr>
+	<tr>
+		<td>/SSDT/<b>[CPU Model]</b>/SSDT.aml</td>
 	</tr>
 	<tr>
 		<td>/Kexts/FakeSMC.kext</td>
@@ -43,8 +54,9 @@
 	</tr>
 </table>**Bước 5:**
 
-- Vào thư mục _/EFI/CLOVER/_, sau đó mở file _config.plist_ bằng một công cụ chỉnh sửa plist (VD: XCode hoặc PlistEditPro).
-	+ Bạn cũng có thể dùng _Property List Editor.app_ đi kèm trong gói cài đặt.
-- Làm theo chỉ dẫn ở [[Phụ lục A-3 | Hướng dẫn tạo serial để dùng trong SMBIOS]] để tạo system serial & board serial cho máy bạn, sau đó áp dụng chúng vào mục SMBIOS trong _config.plist_.
-	+ Mặc dù trong guide này sẽ tạo serial cho model MacBookPro12,1, mình vẫn cung cấp script cho model MacBookAir7,2 để các bạn test thử. Hiện giờ vẫn chưa rõ là model nào cho hiệu năng tốt hơn, mặc dù mình đoán là MacBookPro12,1.Cuối cùng, bạn lưu file _config.plist_ lại, và USB cài đặt đã sẵn sàng để sử dụng rồi đó. :grin:[el-capitan-k501lx-releases]: http://bit.ly/el-capitan-k501lx-releases
-[hackintosh-support-tools-k501lx]: http://bit.ly/support-tools-k501lx-v1-0-1
+1. Chạy Clover Configurator, mở file config.plist đã copy vào _/EFI/CLOVER_ ở trên.
+2. Vào tab SMBIOS và chạy thuật sĩ để tạo SMBIOS cho MacBookPro12,1.
+
+Sau khi xong, bạn lưu file config.plist, và USB cài macOS đã sẵn sàng rồi đó. :grin:
+
+**Tip:** Với bước 2 và bước 3, bạn có thể dùng công cụ [Pandora Box](http://www.insanelymac.com/forum/files/file/11-pandoras-box-os-x-installer/) để tạo bộ cài cho đơn giản hơn.
